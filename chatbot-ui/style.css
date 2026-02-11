@@ -1,0 +1,143 @@
+:root {
+    --gemini-blue: #1a73e8;
+    --gemini-background: #f0f2f5;
+    --gemini-chat-background: #ffffff;
+    --user-message-background: #d2e3fc;
+    --bot-message-background: #f0f2f5;
+    --text-primary: #202124;
+    --text-secondary: #5f6368;
+    --border-color: #dfe1e5;
+}
+
+body {
+    font-family: 'Google Sans', sans-serif;
+    background-color: var(--gemini-background);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.chat-container {
+    width: 90%;
+    max-width: 800px;
+    height: 90vh;
+    background-color: var(--gemini-chat-background);
+    border-radius: 8px;
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.chat-header h2 {
+    margin: 0;
+    font-size: 24px;
+    color: var(--text-primary);
+}
+
+.chat-box {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.message {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    max-width: 85%;
+}
+
+.message-content {
+    padding: 12px 16px;
+    border-radius: 18px;
+    line-height: 1.5;
+    color: var(--text-primary);
+}
+
+.user-message {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.user-message .message-content {
+    background-color: var(--user-message-background);
+}
+
+.bot-message {
+    align-self: flex-start;
+}
+
+.bot-message .message-content {
+    background-color: var(--bot-message-background);
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--gemini-blue);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.chat-input-form {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.chat-input-form input {
+    flex-grow: 1;
+    border: none;
+    background-color: var(--gemini-background);
+    border-radius: 25px;
+    padding: 14px 20px;
+    font-size: 16px;
+    color: var(--text-primary);
+    outline: none;
+}
+
+.chat-input-form button {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    margin-left: 10px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-input-form button:hover {
+    background-color: #e0e0e0;
+}
+
+.chat-input-form button svg {
+    color: var(--gemini-blue);
+}
+
+.loading {
+    color: #888;
+    font-style: italic;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0.5;
+    }
+}
